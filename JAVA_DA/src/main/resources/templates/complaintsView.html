@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Complaints</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f8fa;
+            margin: 40px;
+        }
+        h2 {
+            color: #222;
+            margin-bottom: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        h3 {
+            margin-top: 30px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>Submitted Complaints</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Submitted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="complaint : ${complaints}">
+            <td th:text="${complaint.id}"></td>
+            <td th:text="${complaint.name}"></td>
+            <td th:text="${complaint.department}"></td>
+            <td th:text="${complaint.category}"></td>
+            <td th:text="${complaint.description}"></td>
+            <td th:text="${#temporals.format(complaint.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Statistics</h3>
+<p>Average complaints per day: <span th:text="${avgDay}">0</span></p>
+<p>Average complaints per month: <span th:text="${avgMonth}">0</span></p>
+
+<a href="/">Submit another complaint</a>
+</body>
+</html>
